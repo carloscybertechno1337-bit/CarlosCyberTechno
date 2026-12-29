@@ -1,10 +1,432 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Portfolio Saya</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CarlosCyberTechno | Portfolio & Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #05070a;
+      color: #eef2ff;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .bg-tech {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -2;
+      background: radial-gradient(circle at 30% 10%, #0a0f1a, #010101);
+    }
+    .bg-tech::before {
+      content: ""; position: absolute; width: 200%; height: 200%;
+      top: -50%; left: -50%;
+      background: repeating-linear-gradient(45deg, rgba(0, 255, 255, 0.025) 0px, rgba(0, 255, 255, 0.025) 2px, transparent 2px, transparent 10px);
+      animation: moveGrid 25s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes moveGrid {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(35px, 35px); }
+    }
+
+    .particles {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1; pointer-events: none;
+      background-image: radial-gradient(2px 2px at 20px 30px, #0af, rgba(0,0,0,0)),
+                        radial-gradient(1px 1px at 70px 150px, #6c63ff, rgba(0,0,0,0));
+      background-repeat: no-repeat;
+      background-size: 200px 200px, 300px 300px;
+      opacity: 0.2;
+      animation: drift 40s linear infinite;
+    }
+    @keyframes drift {
+      0% { background-position: 0% 0%, 0% 0%; }
+      100% { background-position: 300px 200px, 500px 400px; }
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #0f121a; }
+    ::-webkit-scrollbar-thumb { background: #0af; border-radius: 10px; }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+      padding: 1rem 2rem;
+      background: rgba(5, 7, 12, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0, 170, 255, 0.3);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      margin: 0 -2rem;
+      padding-left: calc(2rem + 5px);
+      padding-right: calc(2rem + 5px);
+    }
+
+    .logo-area { display: flex; align-items: center; gap: 16px; }
+
+    .logo-img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      transition: 0.2s;
+    }
+    .logo-img:hover {
+      transform: scale(1.05);
+      filter: drop-shadow(0 0 6px rgba(0, 170, 255, 0.6));
+    }
+
+    /* Font jenama yang lebih gempak & profesional */
+    .brand {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      background: linear-gradient(130deg, #ffffff, #0af, #7a4eff);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 14px rgba(0, 170, 255, 0.25);
+    }
+
+    .nav-links a {
+      color: #e0edff; text-decoration: none; margin-left: 32px;
+      font-weight: 600; transition: 0.2s; position: relative;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 0.3px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -6px; left: 0;
+      width: 0%; height: 2px; background: #0af; transition: 0.2s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: #0af; text-shadow: 0 0 5px #0af; }
+
+    .hero {
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; padding: 5rem 0 3rem;
+    }
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.6rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff, #3bc9ff, #b76eff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 0 22px rgba(0, 170, 255, 0.3);
+    }
+    .glow-text { text-shadow: 0 0 10px rgba(0, 170, 255, 0.5); }
+    .hero p {
+      font-size: 1.2rem; max-width: 750px;
+      color: #cbd5ff; margin-top: 1rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .tech-stack {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 1.5rem; margin: 2.5rem 0;
+    }
+    .tech-icon {
+      background: rgba(20, 30, 48, 0.7);
+      backdrop-filter: blur(8px);
+      padding: 10px 20px; border-radius: 50px;
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      transition: all 0.25s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .tech-icon:hover {
+      border-color: #0af; transform: translateY(-4px);
+      background: rgba(0, 170, 255, 0.15);
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 3.5rem 0 2rem;
+      border-left: 6px solid #0af; padding-left: 25px;
+      background: linear-gradient(90deg, rgba(0,170,255,0.1), transparent);
+    }
+
+    .services-grid {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 2rem; margin: 2rem 0;
+    }
+    .service-card {
+      background: rgba(12, 20, 30, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 170, 255, 0.25);
+      border-radius: 32px; padding: 2rem 1.8rem;
+      transition: all 0.3s; text-align: center;
+      width: 100%; max-width: 300px;
+    }
+    .service-card i { font-size: 2.8rem; color: #0af; margin-bottom: 1.2rem; }
+    .service-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.8px;
+      margin-bottom: 0.8rem;
+    }
+    .service-card p { color: #c4d2ff; font-size: 0.95rem; }
+    .service-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: #0af;
+      box-shadow: 0 25px 35px -15px rgba(0, 170, 255, 0.35);
+    }
+
+    .certs {
+      display: flex; flex-wrap: wrap; gap: 2rem;
+      justify-content: center; margin: 2rem 0;
+    }
+    .cert-item {
+      background: #0f1620dd;
+      backdrop-filter: blur(8px);
+      border-radius: 30px; padding: 1.2rem;
+      text-align: center; width: 340px;
+      transition: 0.3s ease; border: 1px solid #2a3f60;
+    }
+    .cert-item:hover {
+      transform: translateY(-8px); border-color: #0af;
+      box-shadow: 0 15px 30px rgba(0,170,255,0.2);
+    }
+    .cert-img {
+      width: 100%; height: 210px;
+      background: linear-gradient(145deg, #0a1018, #05080c);
+      border-radius: 20px; overflow: hidden;
+      margin-bottom: 1rem; border: 1px solid #0af5;
+    }
+    .cert-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      object-position: top; transition: transform 0.3s;
+    }
+    .cert-img img:hover { transform: scale(1.02); }
+    .cert-item p { font-weight: 600; margin: 0.5rem 0; }
+    .cert-badge { color: #0af; font-size: 0.85rem; }
+    .cert-desc { font-size: 0.75rem; color: #a0b5e0; margin-top: 6px; }
+
+    .skills-icons {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 1rem; margin: 2rem 0;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 1.8rem; border-radius: 70px;
+    }
+    .skill-badge {
+      background: #0f1824; padding: 8px 20px;
+      border-radius: 40px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px;
+      border-bottom: 2px solid #0af;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .contact-row {
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 2rem; margin: 2rem 0;
+    }
+    .contact-btn {
+      background: linear-gradient(115deg, transparent, rgba(0,170,255,0.1));
+      border: 1.5px solid #0af;
+      padding: 14px 32px; border-radius: 60px;
+      font-size: 1.2rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 12px;
+      transition: 0.25s; color: white; text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .contact-btn:hover {
+      background: #0af; color: #0a0c10;
+      box-shadow: 0 0 22px #0af8; transform: translateY(-3px);
+    }
+
+    .scroll-buttons {
+      position: fixed; bottom: 30px; right: 25px;
+      display: flex; flex-direction: column; gap: 15px; z-index: 999;
+    }
+    .scroll-btn {
+      background: rgba(0, 20, 40, 0.8);
+      backdrop-filter: blur(10px);
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; color: #0af;
+      border: 1px solid #0af; cursor: pointer; transition: 0.2s;
+    }
+    .scroll-btn:hover {
+      background: #0af; color: #0a0c10; transform: scale(1.08);
+    }
+
+    .custom-logo-area {
+      display: flex; justify-content: center; margin: 2rem 0 1rem;
+    }
+    .trust-badge {
+      display: flex; align-items: center; gap: 15px;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 26px; border-radius: 80px;
+      backdrop-filter: blur(8px);
+    }
+    .trust-badge .logo-img {
+      width: 52px;
+      height: 52px;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .trust-badge span {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    footer {
+      text-align: center; padding: 2rem 0;
+      border-top: 1px solid rgba(0,255,255,0.15); margin-top: 3rem;
+    }
+
+    @media (max-width: 850px) {
+      .container { padding: 0 1.2rem; }
+      .navbar { flex-direction: column; margin: 0 -1rem; }
+      .hero h1 { font-size: 2.2rem; letter-spacing: 1px; }
+      .section-title { font-size: 1.5rem; }
+      .brand { font-size: 1.1rem; letter-spacing: 0.8px; }
+      .cert-item { width: 280px; }
+      .cert-img { height: 170px; }
+      .logo-img { width: 52px; height: 52px; }
+      .trust-badge .logo-img { width: 44px; height: 44px; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Hi, saya Aiman</h1>
-  <p>Ini portfolio pertama saya</p>
+<div class="bg-tech"></div>
+<div class="particles"></div>
+
+<div class="container">
+  <div class="navbar">
+    <div class="logo-area">
+      <img src="assets/images/logo.png" alt="Carlos Cyber Techno Logo" class="logo-img">
+      <div class="brand">Carlos Cyber Techno</div>
+    </div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Connect</a>
+    </div>
+  </div>
+
+  <div class="hero" data-aos="fade-up">
+    <h1>Carlos Cyber Techno<span style="font-size: 2rem;"></span></h1>
+    <p>Full Stack &amp; Multiplatform Architect. I design and build powerful web, mobile and desktop applications, plus GUI and CLI tools with clean architecture, secure systems and reliable performance.<br>Reliable, certified, future ready, and focused on delivering scalable solutions that grow with your business.</p>
+    <div class="tech-stack">
+      <div class="tech-icon"><i class="fab fa-html5"></i> HTML5</div>
+      <div class="tech-icon"><i class="fab fa-css3-alt"></i> CSS3</div>
+      <div class="tech-icon"><i class="fab fa-php"></i> PHP</div>
+      <div class="tech-icon"><i class="fab fa-python"></i> Python</div>
+      <div class="tech-icon"><i class="fab fa-js"></i> JS/Node</div>
+      <div class="tech-icon"><i class="fab fa-java"></i> Java</div>
+      <div class="tech-icon"><i class="fab fa-cuttlefish"></i> C++/C</div>
+    </div>
+  </div>
+
+  <div id="services">
+    <h2 class="section-title" data-aos="fade-right"><i class="fas fa-cogs"></i> Core Services</h2>
+    <div class="services-grid">
+      <div class="service-card" data-aos="zoom-in"><i class="fas fa-globe"></i><h3>Web Development</h3><p>Responsive sites, dashboards & business platforms — HTML/CSS, PHP, Node.js</p></div>
+      <div class="service-card" data-aos="zoom-in" data-aos-delay="50"><i class="fas fa-mobile-alt"></i><h3>Mobile Apps</h3><p>Flutter/Dart cross-platform for iOS & Android, smooth UI/UX</p></div>
+      <div class="service-card" data-aos="zoom-in" data-aos-delay="100"><i class="fas fa-desktop"></i><h3>Desktop Apps</h3><p>Native & cross-platform (Electron, JavaFX, C++) performance software</p></div>
+      <div class="service-card" data-aos="zoom-in" data-aos-delay="150"><i class="fas fa-window-maximize"></i><h3>GUI Development</h3><p>Modern interfaces, data-visual tools, interactive dashboards</p></div>
+      <div class="service-card" data-aos="zoom-in" data-aos-delay="200"><i class="fas fa-terminal"></i><h3>CLI Tools</h3><p>Automation scripts, dev utilities, high-efficiency command-line apps</p></div>
+    </div>
+  </div>
+
+  <div id="expertise">
+    <h2 class="section-title" data-aos="fade-right"><i class="fas fa-microchip"></i> Technical Arsenal</h2>
+    <div class="skills-icons" data-aos="flip-up">
+      <div class="skill-badge"><i class="fab fa-html5"></i> HTML5</div>
+      <div class="skill-badge"><i class="fab fa-css3-alt"></i> CSS3</div>
+      <div class="skill-badge"><i class="fab fa-php"></i> PHP</div>
+      <div class="skill-badge"><i class="fab fa-python"></i> Python</div>
+      <div class="skill-badge"><i class="fab fa-js"></i> JavaScript</div>
+      <div class="skill-badge"><i class="fab fa-node-js"></i> Node.js</div>
+      <div class="skill-badge"><i class="fab fa-flutter"></i> Flutter/Dart</div>
+      <div class="skill-badge"><i class="fab fa-java"></i> Java</div>
+      <div class="skill-badge"><i class="fas fa-code"></i> C++</div>
+      <div class="skill-badge"><i class="fas fa-microchip"></i> C</div>
+    </div>
+  </div>
+
+  <div id="certificates">
+    <h2 class="section-title" data-aos="fade-right"><i class="fas fa-certificate"></i> Official Credentials</h2>
+    <div class="certs">
+      <div class="cert-item" data-aos="flip-left">
+        <div class="cert-img">
+          <img src="assets/images/cert2.jpg" alt="UNIMAS Certificate 1">
+        </div>
+        <p><strong>UNIMAS Certified Developer</strong></p>
+        <p class="cert-badge">Full-Stack Engineering – unicare123.site</p>
+        <small>Built counselling booking platform for students | Web solution</small>
+        <div class="cert-desc">Official UNIMAS Digital Seal | Project Lead</div>
+      </div>
+      <div class="cert-item" data-aos="flip-left" data-aos-delay="100">
+        <div class="cert-img">
+          <img src="assets/images/cert.jpg" alt="UNIMAS Certificate 2">
+        </div>
+        <p><strong>UNIMAS Special Recognition</strong></p>
+        <p class="cert-badge">unicare123.site – Counselling System Architect</p>
+        <small>Development & deployment of student wellness booking portal</small>
+        <div class="cert-desc">Excellence in Innovation & System Architecture</div>
+      </div>
+    </div>
+    <p style="text-align: center; font-size: 0.85rem; opacity:0.8">Verified credentials from Universiti Malaysia Sarawak (UNIMAS)</p>
+  </div>
+
+  <div data-aos="fade-up">
+    <div style="background: linear-gradient(115deg, rgba(0,170,255,0.05), rgba(20,30,55,0.4)); border-radius: 2rem; padding: 1.6rem 2rem; margin: 2rem 0; border-left: 5px solid #0af; backdrop-filter: blur(4px);">
+      <h3 style="display: flex; gap: 12px; font-family: 'Orbitron', sans-serif; letter-spacing: 0.8px;"><i class="fas fa-book-open"></i> Legacy Project: unicare123.site</h3>
+      <p>As a certified UNIMAS developer, I built <strong>unicare123.site</strong> – a complete counselling session booking system for students. Though the site is no longer active, the architecture demonstrated secure authentication, real-time availability, email notifications, and admin dashboards. This project reflects my reliability in delivering high-stakes academic tools using PHP, MySQL, JS, and responsive front-end.</p>
+    </div>
+  </div>
+
+  <div id="contact">
+    <h2 class="section-title" data-aos="fade-right"><i class="fas fa-paper-plane"></i> Let's Build Something Legendary</h2>
+    <div class="contact-row" data-aos="fade-up">
+      <a href="https://wa.me/60174760697?text=Hello%20CarlosCyberTechno" target="_blank" class="contact-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      <a href="mailto:carloscybertechno1337@gmail.com" class="contact-btn"><i class="fas fa-envelope"></i> Email</a>
+      <a href="https://www.fiverr.com/carloscybertechno" target="_blank" class="contact-btn"><i class="fab fa-fiverr"></i> Fiverr</a>
+    </div>
+    <p style="text-align: center;">Fast response — Let's turn your idea into reality.</p>
+  </div>
+
+  <div class="custom-logo-area">
+    <div class="trust-badge">
+      <img src="assets/images/logo.png" alt="CarlosCyberTechno Logo" class="logo-img">
+      <span style="font-weight: 700;">CarlosCyberTechno — Secure & Scalable Solutions</span>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="scroll-buttons">
+  <div class="scroll-btn" id="scrollDownBtn"><i class="fas fa-chevron-down"></i></div>
+  <div class="scroll-btn" id="scrollUpBtn"><i class="fas fa-chevron-up"></i></div>
+</div>-->
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true });
+  document.getElementById('scrollDownBtn').onclick = () => document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+  document.getElementById('scrollUpBtn').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+</script>
 </body>
 </html>
